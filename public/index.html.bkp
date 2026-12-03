@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maison Persa | Criadero Familiar en Bernal Oeste</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+        href="https://googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icono">👑</span>
+            <div>
+                <span class="logo-titulo">Maison Persa</span>
+                <span class="logo-sub">Bernal Oeste · Crianza Familiar</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="#catalogo">Camada Actual</a>
+            <a href="#galeria">Galería</a>
+            <a href="#cuidados">Cuidados</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#reserva" class="link-destacado">Reservar</a>
+            <button id="btn-abrir-login" class="btn-outline">Acceso Criadero</button>
+            <button id="btn-cerrar-sesion" class="btn-peligro oculto">Salir</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-contenido">
+            <span class="badge-hero">✨ Crianza hogareña con amor y dedicación</span>
+            <h1>Gatitos Persas criados en familia, con nobleza y ternura</h1>
+            <p>
+                En nuestro hogar de Bernal Oeste cada bebé crece rodeado de afecto, socialización temprana
+                y estricto seguimiento veterinario. Dos camadas exclusivas al año para garantizar excelencia.
+            </p>
+            <div class="hero-botones">
+                <a href="#catalogo" class="btn-primario">Conocer a los Bebés</a>
+                <a href="#reserva" class="btn-secundario">Solicitar Entrevista / Reserva</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="panel-admin" class="contenedor panel-admin oculto">
+        <div class="admin-header">
+            <h2>✨ Panel de Gestión — Nelson & Edit</h2>
+            <p>Administrá el catálogo de gatitos y revisá las solicitudes de reserva recibidas.</p>
+        </div>
+
+        <div class="admin-bloque">
+            <h3>1. Publicar Nuevo Gatito</h3>
+            <form id="form-gatito" class="formulario-grid">
+                <input type="text" id="nombre" placeholder="Nombre del gatito *" required />
+                <input type="text" id="color" placeholder="Color de manto (ej: Blanco, Bicolor) *" required />
+                <select id="sexo" required>
+                    <option value="">Seleccionar sexo *</option>
+                    <option value="Macho">Macho</option>
+                    <option value="Hembra">Hembra</option>
+                </select>
+                <input type="text" id="mama" placeholder="Mamá (ej: Karo Lina / Mia)" />
+                <input type="date" id="fechaNacimiento" title="Fecha de nacimiento" />
+                <input type="number" id="precio" placeholder="Valor / Seña en $ (opcional)" />
+                <select id="estado">
+                    <option value="Disponible">Disponible</option>
+                    <option value="Reservado">Reservado</option>
+                    <option value="Adoptado">Adoptado</option>
+                </select>
+                <input type="file" id="foto" accept="image/*" />
+                <textarea id="descripcion" placeholder="Carácter, plan sanitario, detalles especiales..."
+                    rows="2"></textarea>
+                <button type="submit" id="btn-guardar-gatito" class="btn-primario">Publicar en Catálogo</button>
+            </form>
+        </div>
+
+        <div class="admin-bloque" style="margin-top: 2rem;">
+            <h3>2. Solicitudes de Reserva Recibidas</h3>
+            <div id="lista-reservas" class="lista-reservas">
+                <p>Cargando solicitudes...</p>
+            </div>
+        </div>
+    </section>
+
+    <main id="catalogo" class="contenedor">
+        <div class="seccion-encabezado">
+            <span class="subtitulo-seccion">Nuestros Pequeños</span>
+            <h2>Gatitos Persas Disponibles</h2>
+            <p>Hacé clic en cualquier fotografía para ampliarla o iniciá tu solicitud de reserva personalizada.</p>
+        </div>
+        <div id="grilla-gatitos" class="grilla-tarjetas">
+            <p>Cargando gatitos...</p>
+        </div>
+    </main>
+
+    <section id="galeria" class="seccion-crema">
+        <div class="contenedor">
+            <div class="seccion-encabezado">
+                <span class="subtitulo-seccion">Vida en Familia</span>
+                <h2>Galería del Criadero & Reproductores</h2>
+                <p>Momentos cotidianos de nuestros ejemplares adultos, mimos en casa y camadas anteriores.</p>
+            </div>
+            <div class="grilla-galeria" id="grilla-galeria">
+                <figure class="item-galeria"
+                    onclick="abrirLightbox('https://unsplash.com', 'Ejemplar adulto descansando en nuestro hogar')">
+                    <img src="https://unsplash.com" alt="Gato Persa" />
+                    <figcaption>Ambiente Hogareño</figcaption>
+                </figure>
+                <figure class="item-galeria"
+                    onclick="abrirLightbox('https://unsplash.com', 'Socialización temprana y juegos diarios')">
+                    <img src="https://unsplash.com" alt="Cachorro Persa" />
+                    <figcaption>Socialización Temprana</figcaption>
+                </figure>
+                <figure class="item-galeria"
+                    onclick="abrirLightbox('https://unsplash.com', 'Cuidado estético y cepillado diario del manto')">
+                    <img src="https://unsplash.com" alt="Cuidado Persa" />
+                    <figcaption>Cuidado del Pelaje</figcaption>
+                </figure>
+                <figure class="item-galeria"
+                    onclick="abrirLightbox('https://unsplash.com', 'Nuestros reproductores criados con amor')">
+                    <img src="https://unsplash.com" alt="Reproductores" />
+                    <figcaption>Nuestros Reproductores</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+    
+    <section id="cuidados" class="contenedor">
+        <div class="seccion-encabezado">
+            <span class="subtitulo-seccion">Guía de Bienestar</span>
+            <h2>Cuidados Esenciales del Gato Persa</h2>
+            <p>Te acompañamos antes y después de la entrega para que tu compañero crezca sano y feliz.</p>
+        </div>
+        <div class="grilla-cuidados">
+            <div class="card-cuidado">
+                <div class="icono-cuidado">🪮</div>
+                <h3>Cepillado Diario</h3>
+                <p>Su manto sedoso requiere un cepillado suave de 5 minutos al día con peine metálico para evitar nudos y
+                    mantener su brillo.</p>
+            </div>
+            <div class="card-cuidado">
+                <div class="icono-cuidado">💧</div>
+                <h3>Higiene Ocular</h3>
+                <p>Limpieza delicada del contorno de sus ojos con gasa humedecida en solución fisiológica para mantener su
+                    carita impecable.</p>
+            </div>
+            <div class="card-cuidado">
+                <div class="icono-cuidado">🥣</div>
+                <h3>Nutrición Premium</h3>
+                <p>Alimentación balanceada específica para raza Persa desde el destete, favoreciendo su digestión y la salud
+                    de su piel.</p>
+            </div>
+            <div class="card-cuidado">
+                <div class="icono-cuidado">🏡</div>
+                <h3>Vida 100% Interior</h3>
+                <p>Son compañeros tranquilos, dulces y hogareños ideales para departamentos o casas seguras con redes de
+                    protección.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="nosotros" class="seccion-crema">
+        <div class="contenedor nosotros-grid">
+            <div>
+                <span class="subtitulo-seccion">Nuestra Historia</span>
+                <h2>Un microemprendimiento familiar nacido de la pasión</h2>
+                <p>
+                    Somos <strong>Nelson y Edit</strong>, y desde nuestro hogar en <strong>Bernal Oeste</strong> nos
+                    dedicamos
+                    a la crianza responsable y artesanal de gatitos Persas. No somos un criadero masivo: convivimos día a
+                    día
+                    con nuestras dos mamás y nuestros reproductores como parte de nuestra familia.
+                </p>
+                <p style="margin-top: 1rem;">
+                    Cada gatito se entrega desparasitado, vacunado según su edad, comiendo alimento super premium solo y
+                    acostumbrado al uso de piedritas sanitarias y al contacto afectuoso.
+                </p>
+            </div>
+            <div class="nosotros-destacados">
+                <div class="dato-box">
+                    <strong>100%</strong>
+                    <span>Crianza hogareña sin jaulas</span>
+                </div>
+                <div class="dato-box">
+                    <strong>2 Camadas</strong>
+                    <span>Exclusivas por año para cuidar a las mamás</span>
+                </div>
+                <div class="dato-box">
+                    <strong>Acompañamiento</strong>
+                    <span>Asesoramiento permanente post-entrega</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="reserva" class="contenedor">
+        <div class="caja-reserva">
+            <div class="seccion-encabezado">
+                <span class="subtitulo-seccion">Contacto Directo</span>
+                <h2>Solicitar Reserva o Entrevista</h2>
+                <p>Completá tus datos y nos comunicaremos a la brevedad para coordinar una charla o videollamada.</p>
+            </div>
+            <form id="form-reserva" class="formulario-reserva">
+                <div class="campo">
+                    <label for="res-nombre">Tu Nombre y Apellido *</label>
+                    <input type="text" id="res-nombre" placeholder="Ej: María Laura Gómez" required />
+                </div>
+                <div class="campo">
+                    <label for="res-telefono">WhatsApp / Teléfono *</label>
+                    <input type="tel" id="res-telefono" placeholder="Ej: 11 5555-4444" required />
+                </div>
+                <div class="campo">
+                    <label for="res-email">Correo Electrónico *</label>
+                    <input type="email" id="res-email" placeholder="tuemail@ejemplo.com" required />
+                </div>
+                <div class="campo">
+                    <label for="res-gatito">Gatito de interés</label>
+                    <select id="res-gatito">
+                        <option value="Consulta general / Próxima camada">Consulta general / Próxima camada</option>
+                    </select>
+                </div>
+                <div class="campo campo-completo">
+                    <label for="res-mensaje">Contanos un poquito sobre vos y el hogar que le vas a brindar</label>
+                    <textarea id="res-mensaje" rows="3"
+                        placeholder="Ej: Vivimos en departamento con redes, ya tuvimos gatos antes..."></textarea>
+                </div>
+                <button type="submit" id="btn-enviar-reserva" class="btn-primario btn-grande">Enviar Solicitud de
+                    Reserva</button>
+            </form>
+        </div>
+    </section>
+    
+    <div id="modal-lightbox" class="modal oculto" onclick="cerrarLightbox()">
+        <div class="lightbox-contenido" onclick="event.stopPropagation()">
+            <span class="cerrar-lightbox" onclick="cerrarLightbox()">&times;</span>
+            <img id="lightbox-img" src="" alt="Vista ampliada" />
+            <p id="lightbox-caption"></p>
+        </div>
+    </div>
+    
+    <div id="modal-login" class="modal oculto">
+        <div class="modal-contenido">
+            <span id="cerrar-modal" class="cerrar">&times;</span>
+            <h3>Acceso Administración</h3>
+            <p style="font-size: 0.9rem; color: #666; margin-top: 0.3rem;">Exclusivo para Nelson y Edit</p>
+            <form id="form-login" class="formulario-columna">
+                <input type="email" id="login-email" placeholder="Email de administrador" required />
+                <input type="password" id="login-password" placeholder="Contraseña" required />
+                <button type="submit" class="btn-primario">Ingresar</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p><strong>Maison Persa</strong> · Criadero Familiar de Gatitos Persas — Bernal Oeste, Buenos Aires</p>
+        <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 0.4rem;">Desarrollado con Node.js, Express, Firebase
+            Firestore & Cloudinary</p>
+    </footer>
+    
+    <script src="app.js"></script>
+    </body>
+    
+    </html>
