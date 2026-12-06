@@ -66,12 +66,26 @@ export const crearGatito = async (req, res) => {
 export const actualizarGatito = async (req, res) => {
     try {
         const datosActualizar = { ...req.body };
+
+        // Recuperar las fotos actuales que decidiste conservar desde el panel
+        let imagenesFinales = [];
+        if (req.body.imagenesActuales) {
+            imagenesFinales = JSON.parse(req.body.imagenesActuales);
+            delete datosActualizar.imagenesActuales;
+        }
+
+        // Si elegiste fotos nuevas, las subimos y las sumamos a las que quedaron
         if (req.files && req.files.length > 0) {
             const nuevasImagenes = await Promise.all(
                 req.files.map((archivo) => subirImagenACloudinary(archivo.buffer))
             );
-            datosActualizar.imagenUrl = nuevasImagenes[0];
-            datosActualizar.imagenes = nuevasImagenes;
+            imagenesFinales = [...imagenesFinales, ...nuevasImagenes];
+        }
+
+        // Actualizamos el arreglo de fotos si estamos editando con la vista previa activa
+        if (req.body.imagenesActuales !== undefined || (req.files && req.files.length > 0)) {
+            datosActualizar.imagenes = imagenesFinales;
+            datosActualizar.imagenUrl = imagenesFinales[0] || "";
         }
 
         const actualizado = await GatitoModel.actualizarGatitoPorId(req.params.id, datosActualizar);

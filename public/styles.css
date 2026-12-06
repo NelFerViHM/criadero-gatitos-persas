@@ -326,17 +326,21 @@ h3,
 
 .etiqueta {
     display: inline-block;
-    padding: 0.25rem 0.8rem;
+    padding: 0.42rem 1.05rem;
     border-radius: 50px;
-    font-size: 0.78rem;
+    font-size: 0.92rem;
     font-weight: 700;
+    letter-spacing: 0.3px;
     margin-right: 0.4rem;
+    margin-bottom: 0.3rem;
 }
 
 .estado-Disponible,
 .estado-Activo {
     background: #DCFCE7;
     color: #166534;
+    border: 3px solid #26c12d;
+    font-size: 1.2rem;
 }
 
 .estado-Reservado,
@@ -345,9 +349,10 @@ h3,
     color: #92400E;
 }
 
-.estado-Adoptado {
-    background: #FEE2E2;
-    color: #991B1B;
+.estado-Familia {
+    background: #F3E5F5;
+    color: #6A1B9A;
+    border: 1px solid #E1BEE7;
 }
 
 .tag-rol {
@@ -698,4 +703,56 @@ textarea:focus {
     width: 44px;
     height: 44px;
     font-size: 1.5rem;
+}
+
+/* Miniaturas de edición en el panel Admin */
+.miniaturas-grid {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: var(--crema-fondo);
+    padding: 0.8rem;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+}
+
+.miniatura-item {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid var(--blanco);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.miniatura-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.btn-quitar-miniatura {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #C44545;
+    color: #FFFFFF;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.btn-quitar-miniatura:hover {
+    background: #991B1B;
 }

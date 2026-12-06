@@ -176,6 +176,19 @@ const cargarGatitos = async () => {
     try {
         const res = await fetch("/api/gatitos");
         const gatitos = await res.json();
+
+        const prioridadEstado = {
+            "Disponible": 1,
+            "Reservado": 2,
+            "En su nuevo hogar": 3,
+        };
+
+        gatitos.sort((a, b) => {
+            const ordenA = prioridadEstado[a.estado] || 99;
+            const ordenB = prioridadEstado[b.estado] || 99;
+            return ordenA - ordenB;
+        });
+
         const adminLista = document.getElementById("admin-lista-gatitos");
 
         selectGatitoReserva.innerHTML = `<option value="Consulta general / Próxima camada">Consulta general / Próxima camada</option>`;
@@ -208,7 +221,9 @@ const cargarGatitos = async () => {
             const topDiv = document.createElement("div");
 
             const badge = document.createElement("span");
-            badge.className = `etiqueta estado-${g.estado}`;
+            const claseEstado = g.estado === "En su nuevo hogar" ? "estado-Familia" : `estado-${g.estado}`;
+            badge.className = `etiqueta ${claseEstado}`;
+
             badge.textContent = g.estado;
 
             const h3 = document.createElement("h3");
@@ -275,6 +290,12 @@ const cargarGatitos = async () => {
                 const btns = document.createElement("div");
                 btns.style.display = "flex";
                 btns.style.gap = "0.5rem";
+                btns.style.flexWrap = "wrap";
+
+                const btnEditar = document.createElement("button");
+                btnEditar.className = "btn-outline";
+                btnEditar.textContent = "Editar";
+                btnEditar.onclick = () => prepararEdicionGatito(g);
 
                 const btnEstado = document.createElement("button");
                 btnEstado.className = "btn-secundario";
@@ -286,10 +307,11 @@ const cargarGatitos = async () => {
                 btnBorrar.textContent = "Borrar";
                 btnBorrar.onclick = () => eliminarGatito(g.id);
 
-                btns.append(btnEstado, btnBorrar);
+                btns.append(btnEditar, btnEstado, btnBorrar);
                 fila.append(txt, btns);
                 adminLista.appendChild(fila);
             }
+
         });
     } catch (error) {
         grillaGatitos.textContent = "Error al cargar los gatitos.";
@@ -462,12 +484,87 @@ document.getElementById("btn-cerrar-sesion").onclick = () => {
     modalAdmin.classList.add("oculto");
 };
 
-// Subir Gatito (múltiples fotos)
+let idGatitoEditando = null;
+let fotosActualesEdicion = [];
+
+const renderizarMiniaturasGatito = () => {
+    const cont = document.getElementById("contenedor-miniaturas-gatito");
+    if (!cont) return;
+
+    if (!idGatitoEditando || fotosActualesEdicion.length === 0) {
+        cont.innerHTML = "";
+        cont.classList.add("oculto");
+        return;
+    }
+
+    cont.classList.remove("oculto");
+    cont.innerHTML = "";
+
+    fotosActualesEdicion.forEach((url, index) => {
+        const item = document.createElement("div");
+        item.className = "miniatura-item";
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = `Foto ${index + 1}`;
+
+        const btnQuitar = document.createElement("button");
+        btnQuitar.type = "button";
+        btnQuitar.className = "btn-quitar-miniatura";
+        btnQuitar.title = "Quitar esta foto";
+        btnQuitar.textContent = "×";
+        btnQuitar.onclick = () => {
+            fotosActualesEdicion.splice(index, 1);
+            renderizarMiniaturasGatito();
+        };
+
+        item.append(img, btnQuitar);
+        cont.appendChild(item);
+    });
+};
+
+window.prepararEdicionGatito = (g) => {
+    idGatitoEditando = g.id;
+    fotosActualesEdicion = Array.isArray(g.imagenes) && g.imagenes.length > 0
+        ? [...g.imagenes]
+        : (g.imagenUrl ? [g.imagenUrl] : []);
+
+    document.getElementById("titulo-form-gatito").textContent = `Editando a: ${g.nombre}`;
+    document.getElementById("g-nombre").value = g.nombre || "";
+    document.getElementById("g-variedad").value = g.variedad || "";
+    document.getElementById("g-color").value = g.color || "";
+    document.getElementById("g-sexo").value = g.sexo || "";
+    document.getElementById("g-papa").value = g.papa || "";
+    document.getElementById("g-mama").value = g.mama || "";
+    document.getElementById("g-fecha").value = g.fechaNacimiento || "";
+    document.getElementById("g-precio").value = g.precio || "";
+    document.getElementById("g-estado").value = g.estado || "Disponible";
+    document.getElementById("g-descripcion").value = g.descripcion || "";
+    document.getElementById("g-fotos").value = "";
+
+    renderizarMiniaturasGatito();
+
+    document.getElementById("btn-guardar-gatito").textContent = "Guardar Cambios";
+    document.getElementById("btn-cancelar-edicion-gatito").classList.remove("oculto");
+    document.querySelector(".modal-admin-contenido").scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.cancelarEdicionGatito = () => {
+    idGatitoEditando = null;
+    fotosActualesEdicion = [];
+    renderizarMiniaturasGatito();
+    document.getElementById("form-gatito").reset();
+    document.getElementById("titulo-form-gatito").textContent = "Publicar Nuevo Gatito";
+    document.getElementById("btn-guardar-gatito").textContent = "Publicar Gatito";
+    document.getElementById("btn-cancelar-edicion-gatito").classList.add("oculto");
+};
+
+// Subir o Editar Gatito (múltiples fotos)
 document.getElementById("form-gatito").addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = document.getElementById("btn-guardar-gatito");
     btn.disabled = true;
-    btn.textContent = "Subiendo fotos...";
+    btn.textContent = idGatitoEditando ? "Guardando cambios..." : "Subiendo fotos...";
 
     const fd = new FormData();
     fd.append("nombre", document.getElementById("g-nombre").value);
@@ -481,25 +578,33 @@ document.getElementById("form-gatito").addEventListener("submit", async (e) => {
     fd.append("estado", document.getElementById("g-estado").value);
     fd.append("descripcion", document.getElementById("g-descripcion").value);
 
+    if (idGatitoEditando) {
+        fd.append("imagenesActuales", JSON.stringify(fotosActualesEdicion));
+    }
+
     const archivos = document.getElementById("g-fotos").files;
     for (let i = 0; i < archivos.length; i++) {
         fd.append("fotos", archivos[i]);
     }
 
+    const url = idGatitoEditando ? `/api/gatitos/${idGatitoEditando}` : "/api/gatitos";
+    const metodo = idGatitoEditando ? "PUT" : "POST";
+
     try {
-        const res = await fetch("/api/gatitos", {
-            method: "POST",
+        const res = await fetch(url, {
+            method: metodo,
             headers: { Authorization: `Bearer ${obtenerToken()}` },
             body: fd,
         });
         if (!res.ok) return alert("Error al guardar el gatito.");
-        e.target.reset();
+        cancelarEdicionGatito();
         cargarGatitos();
     } finally {
         btn.disabled = false;
-        btn.textContent = "Publicar Gatito";
+        btn.textContent = idGatitoEditando ? "Guardar Cambios" : "Publicar Gatito";
     }
 });
+
 
 // Subir Papá / Mamá (múltiples fotos)
 document.getElementById("form-papa").addEventListener("submit", async (e) => {
@@ -566,7 +671,7 @@ document.getElementById("form-galeria").addEventListener("submit", async (e) => 
 
 // Acciones de edición y borrado en Admin
 window.cambiarEstadoGatito = async (id, actual) => {
-    const orden = ["Disponible", "Reservado", "Adoptado"];
+    const orden = ["Disponible", "Reservado", "En su nuevo hogar"];
     const siguiente = orden[(orden.indexOf(actual) + 1) % orden.length];
     await fetch(`/api/gatitos/${id}`, {
         method: "PUT",
