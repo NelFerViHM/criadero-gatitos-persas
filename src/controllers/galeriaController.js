@@ -25,17 +25,31 @@ export const listarGaleria = async (req, res) => {
 
 export const subirFotoGaleria = async (req, res) => {
     try {
-        if (!req.file) {
-            return res.status(400).json({ error: "Tenés que seleccionar una imagen" });
+        if (!req.files || req.files.length === 0) {
+            return res.status(400).json({ error: "Tenés que seleccionar al menos una imagen" });
         }
-        const imagenUrl = await subirImagenACloudinary(req.file.buffer);
-        const nueva = await GaleriaModel.agregarFotoGaleria({
-            titulo: req.body.titulo || "Momentos en Maison Persa",
-            imagenUrl,
-        });
-        res.status(201).json(nueva);
+
+        let titulos = [];
+        if (req.body.titulos) {
+            titulos = JSON.parse(req.body.titulos);
+        }
+
+        const urls = await Promise.all(
+            req.files.map((archivo) => subirImagenACloudinary(archivo.buffer))
+        );
+
+        const creadas = await Promise.all(
+            urls.map((imagenUrl, index) => {
+                const tituloIndividual = (titulos[index] && titulos[index].trim())
+                    ? titulos[index].trim()
+                    : "Momentos en Maison Persa";
+                return GaleriaModel.agregarFotoGaleria({ titulo: tituloIndividual, imagenUrl });
+            })
+        );
+
+        res.status(201).json(creadas);
     } catch (error) {
-        res.status(500).json({ error: "Error al subir foto a la galería", detalle: error.message });
+        res.status(500).json({ error: "Error al subir fotos a la galería", detalle: error.message });
     }
 };
 

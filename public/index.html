@@ -312,11 +312,16 @@
             </div>
 
             <div id="tab-galeria" class="tab-panel oculto">
-                <h3>Subir Foto a la Galería del Criadero</h3>
+                <h3>Subir Fotos a la Galería del Criadero</h3>
                 <form id="form-galeria" class="formulario-grid">
-                    <input type="text" id="gal-titulo" placeholder="Título o descripción corta de la foto" required />
-                    <input type="file" id="gal-foto" accept="image/*" required />
-                    <button type="submit" id="btn-guardar-galeria" class="btn-primario">Subir a Galería</button>
+                    <label class="file-label" style="grid-column: 1 / -1;">📷 Seleccionar fotos (podés elegir varias
+                        juntas): <input type="file" id="gal-fotos" accept="image/jpeg, image/jpg, image/png, image/webp"
+                            multiple required /></label>
+                    <div id="lista-preview-galeria"
+                        style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.7rem;"></div>
+                    <button type="submit" id="btn-guardar-galeria" class="btn-primario"
+                        style="grid-column: 1 / -1;">Subir a
+                        Galería</button>
                 </form>
                 <div id="admin-lista-galeria" class="admin-sublista"></div>
             </div>

@@ -643,16 +643,58 @@ document.getElementById("form-papa").addEventListener("submit", async (e) => {
     }
 });
 
-// Subir Foto a Galería
+// Vista previa con descripción individual al elegir fotos para Galería
+document.getElementById("gal-fotos").addEventListener("change", (e) => {
+    const cont = document.getElementById("lista-preview-galeria");
+    cont.innerHTML = "";
+    const archivos = e.target.files;
+
+    for (let i = 0; i < archivos.length; i++) {
+        const fila = document.createElement("div");
+        fila.style.display = "flex";
+        fila.style.alignItems = "center";
+        fila.style.gap = "0.8rem";
+        fila.style.background = "var(--crema-fondo)";
+        fila.style.padding = "0.5rem";
+        fila.style.borderRadius = "10px";
+        fila.style.border = "1px solid var(--borde)";
+
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(archivos[i]);
+        img.style.width = "64px";
+        img.style.height = "64px";
+        img.style.objectFit = "cover";
+        img.style.borderRadius = "8px";
+
+        const inputTitulo = document.createElement("input");
+        inputTitulo.type = "text";
+        inputTitulo.className = "input-titulo-galeria";
+        inputTitulo.placeholder = `Descripción para foto ${i + 1} (ej: Jugando en el patio)`;
+        inputTitulo.style.flex = "1";
+
+        fila.append(img, inputTitulo);
+        cont.appendChild(fila);
+    }
+});
+
+// Subir Fotos a Galería con descripciones individuales
 document.getElementById("form-galeria").addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = document.getElementById("btn-guardar-galeria");
     btn.disabled = true;
-    btn.textContent = "Subiendo...";
+    btn.textContent = "Subiendo fotos...";
 
     const fd = new FormData();
-    fd.append("titulo", document.getElementById("gal-titulo").value);
-    fd.append("foto", document.getElementById("gal-foto").files[0]);
+    const archivos = document.getElementById("gal-fotos").files;
+    const inputsTitulos = document.querySelectorAll(".input-titulo-galeria");
+    const titulos = [];
+
+    for (let i = 0; i < archivos.length; i++) {
+        fd.append("fotos", archivos[i]);
+        titulos.push(inputsTitulos[i] ? inputsTitulos[i].value : "");
+    }
+
+    fd.append("titulos", JSON.stringify(titulos));
 
     try {
         const res = await fetch("/api/galeria", {
@@ -660,14 +702,16 @@ document.getElementById("form-galeria").addEventListener("submit", async (e) => 
             headers: { Authorization: `Bearer ${obtenerToken()}` },
             body: fd,
         });
-        if (!res.ok) return alert("Error al subir foto.");
+        if (!res.ok) return alert("Error al subir fotos a la galería.");
         e.target.reset();
+        document.getElementById("lista-preview-galeria").innerHTML = "";
         cargarGaleria();
     } finally {
         btn.disabled = false;
         btn.textContent = "Subir a Galería";
     }
 });
+
 
 // Acciones de edición y borrado en Admin
 window.cambiarEstadoGatito = async (id, actual) => {

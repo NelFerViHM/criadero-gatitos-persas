@@ -6,7 +6,7 @@ import { verificarToken } from "../middlewares/authMiddleware.js";
 const router = Router();
 
 router.get("/", listarGaleria);
-router.post("/", verificarToken, upload.single("foto"), subirFotoGaleria);
+router.post("/", verificarToken, upload.array("fotos", 15), subirFotoGaleria);
 router.delete("/:id", verificarToken, borrarFotoGaleria);
 
 export default router;
