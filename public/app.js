@@ -809,6 +809,29 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") moverLightbox(1);
 });
 
+// =========================================
+// MENÚ HAMBURGUESA (MÓVIL)
+// =========================================
+const btnHamburguesa = document.getElementById("btn-hamburguesa");
+const menuNavegacion = document.getElementById("menu-navegacion");
+
+if (btnHamburguesa && menuNavegacion) {
+    btnHamburguesa.addEventListener("click", () => {
+        const estaAbierto = menuNavegacion.classList.toggle("abierto");
+        btnHamburguesa.textContent = estaAbierto ? "✕" : "☰";
+        btnHamburguesa.setAttribute("aria-expanded", estaAbierto);
+    });
+
+    // Cerrar el menú automáticamente al tocar cualquier enlace o botón
+    menuNavegacion.querySelectorAll("a, button").forEach((item) => {
+        item.addEventListener("click", () => {
+            menuNavegacion.classList.remove("abierto");
+            btnHamburguesa.textContent = "☰";
+            btnHamburguesa.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
 
 cargarPapas();
 cargarGatitos();

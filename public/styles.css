@@ -847,3 +847,98 @@ footer,
     transform: scale(1.08);
     box-shadow: 0 8px 24px rgba(37, 211, 102, 0.55);
 }
+
+/* Estilo elegante de los enlaces del menú (sin subrayado) */
+.navbar .menu a {
+    text-decoration: none;
+    color: var(--marron-oscuro, #3E2A1E);
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.navbar .menu a:hover,
+.navbar .menu a.link-destacado {
+    color: var(--dorado, #C89B63);
+    font-weight: 600;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE (CELULARES Y TABLETS)
+   ========================================= */
+.btn-hamburguesa {
+    display: none;
+    background: transparent;
+    border: 2px solid var(--dorado, #C89B63);
+    color: var(--marron-oscuro, #3E2A1E);
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 0.35rem 0.65rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+@media (max-width: 820px) {
+    .navbar {
+        position: relative;
+        flex-wrap: wrap;
+        padding: 0.85rem 1.2rem;
+    }
+
+    .btn-hamburguesa {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar .menu {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 0.6rem;
+        padding-top: 1rem;
+        margin-top: 0.85rem;
+        border-top: 1px solid var(--borde, #E6D8C8);
+    }
+
+    .navbar .menu.abierto {
+        display: flex;
+    }
+
+    .navbar .menu a,
+    .navbar .menu button {
+        width: 100%;
+        text-align: center;
+        padding: 0.65rem 1rem;
+    }
+
+    /* Evitar desbordes horizontales en secciones y tarjetas */
+    .hero h1 {
+        font-size: 1.85rem;
+        line-height: 1.25;
+    }
+
+    .grilla-galeria,
+    .grilla-cards,
+    .grilla-tarjetas,
+    .formulario-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Acomodar el pie de página y el botón flotante en celular */
+    .footer-contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-redes {
+        justify-content: center;
+    }
+
+    .whatsapp-flotante {
+        width: 52px;
+        height: 52px;
+        bottom: 16px;
+        right: 16px;
+    }
+}
