@@ -943,4 +943,29 @@ footer,
         bottom: 16px;
         right: 16px;
     }
+
+    /* Ajustar formulario de reserva para que no se desborde en celular */
+    #reserva form,
+    .form-reserva,
+    .formulario-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #reserva input,
+    #reserva select,
+    #reserva textarea,
+    #reserva button,
+    .form-reserva input,
+    .form-reserva select,
+    .form-reserva textarea,
+    .form-reserva button {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
 }
